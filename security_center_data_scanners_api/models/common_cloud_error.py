@@ -1,0 +1,18 @@
+from __future__ import annotations
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .common_cloud_error_body1 import CommonCloudErrorBody1, CommonCloudErrorBody1Dict
+
+
+class CommonCloudError(SdkBaseModel):
+    """Common error response for all Azure Resource Manager APIs to return error details for failed operations. (This
+    also follows the OData error response format.)."""
+
+    error: Optional[CommonCloudErrorBody1] = UNSET
+    """The error object."""
+
+
+class CommonCloudErrorDict(TypedDict):
+    error: NotRequired[CommonCloudErrorBody1Dict]
