@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 from uuid import UUID, uuid4
@@ -24,10 +25,10 @@ from .core import (
     SdkHook,
     SdkHooksDict,
     SecuredRawResponse,
+    UnconfiguredAuthScheme,
     empty_response,
     json_body,
     json_decoder,
-    no_auth,
     param,
     raw_error_response,
     unwrap,
@@ -48,7 +49,7 @@ class SecurityCenterDataScannersApiClient(BaseSecurityCenterDataScannersApiClien
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        azure_auth: str | None = None,
+        azure_auth: str | Callable[[], str] | None = None,
     ) -> None:
         super().__init__(
             server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -67,8 +68,14 @@ class SecurityCenterDataScannersApiClient(BaseSecurityCenterDataScannersApiClien
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if azure_auth is None:
+            azure_auth = os.environ.get("SECURITY_CENTER_DATA_SCANNERS_API_AZURE_AUTH", "").strip() or None
         self._auth = AuthSchemes(
-            azure_auth=ApiKeyHeaderScheme("Authorization", azure_auth) if azure_auth is not None else no_auth
+            azure_auth=(
+                ApiKeyHeaderScheme("Authorization", azure_auth)
+                if azure_auth is not None
+                else UnconfiguredAuthScheme("azure_auth")
+            ),
         )
 
     @cached_property

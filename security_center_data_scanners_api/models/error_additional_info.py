@@ -14,10 +14,10 @@ class ErrorAdditionalInfo(SdkBaseModel):
     type_: Optional[str] = Field(default=UNSET, alias="type")
     """The additional info type."""
 
-    info: Optional[Any] = UNSET
+    info: Optional[dict[str, Any]] = UNSET
     """The additional info."""
 
 
 class ErrorAdditionalInfoDict(TypedDict):
     type_: NotRequired[str]
-    info: NotRequired[Any]
+    info: NotRequired[dict[str, Any]]

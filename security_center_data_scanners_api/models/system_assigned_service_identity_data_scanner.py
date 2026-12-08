@@ -9,7 +9,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 
 
-class SystemAssignedServiceIdentity2(SdkBaseModel):
+class SystemAssignedServiceIdentityDataScanner(SdkBaseModel):
     """The managed service identities assigned to this resource."""
 
     principal_id: Optional[UUID] = Field(default=UNSET, alias="principalId")
@@ -23,7 +23,7 @@ class SystemAssignedServiceIdentity2(SdkBaseModel):
     type_: Any = Field(alias="type")
 
 
-class SystemAssignedServiceIdentity2Dict(TypedDict):
+class SystemAssignedServiceIdentityDataScannerDict(TypedDict):
     principal_id: NotRequired[UUID]
     tenant_id: NotRequired[UUID]
     type_: Any

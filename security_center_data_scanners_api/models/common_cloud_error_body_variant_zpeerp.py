@@ -8,7 +8,7 @@ from .common_cloud_error_body import CommonCloudErrorBody, CommonCloudErrorBodyD
 from .error_additional_info import ErrorAdditionalInfo, ErrorAdditionalInfoDict
 
 
-class CommonCloudErrorBody1(SdkBaseModel):
+class CommonCloudErrorBodyVariantZpeerp(SdkBaseModel):
     """The error object."""
 
     code: Optional[str] = UNSET
@@ -27,7 +27,7 @@ class CommonCloudErrorBody1(SdkBaseModel):
     """The error additional info."""
 
 
-class CommonCloudErrorBody1Dict(TypedDict):
+class CommonCloudErrorBodyVariantZpeerpDict(TypedDict):
     code: NotRequired[str]
     message: NotRequired[str]
     target: NotRequired[str]

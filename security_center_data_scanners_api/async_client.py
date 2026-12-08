@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 from uuid import UUID, uuid4
@@ -12,8 +13,8 @@ from .base_client import DEFAULT_TIMEOUT, BaseSecurityCenterDataScannersApiClien
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
-    ApiKeyHeaderScheme,
     ApiResult,
+    AsyncApiKeyHeaderScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
@@ -24,10 +25,10 @@ from .core import (
     RawError,
     RetryOptionsOrDict,
     SecuredRawResponse,
+    UnconfiguredAuthScheme,
     async_empty_response,
     async_json_decoder,
     json_body,
-    no_auth,
     param,
     raw_error_response,
     unwrap,
@@ -48,7 +49,7 @@ class AsyncSecurityCenterDataScannersApiClient(BaseSecurityCenterDataScannersApi
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        azure_auth: str | None = None,
+        azure_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
         super().__init__(
             server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -69,8 +70,14 @@ class AsyncSecurityCenterDataScannersApiClient(BaseSecurityCenterDataScannersApi
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if azure_auth is None:
+            azure_auth = os.environ.get("SECURITY_CENTER_DATA_SCANNERS_API_AZURE_AUTH", "").strip() or None
         self._auth = AsyncAuthSchemes(
-            azure_auth=ApiKeyHeaderScheme("Authorization", azure_auth) if azure_auth is not None else no_auth
+            azure_auth=(
+                AsyncApiKeyHeaderScheme("Authorization", azure_auth)
+                if azure_auth is not None
+                else UnconfiguredAuthScheme("azure_auth")
+            ),
         )
 
     @cached_property
